@@ -1,3 +1,6 @@
+<?php
+session_start();
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -18,20 +21,40 @@
 			z-index: 1000;
 		}
 		.menu-tray a { margin-left: 8px; }
+		.welcome-message {
+			background: linear-gradient(135deg, #D19C97, #b77a7a);
+			color: white;
+			padding: 20px;
+			border-radius: 10px;
+			margin-bottom: 20px;
+		}
 	</style>
 </head>
 <body>
 
 	<div class="menu-tray">
 		<span class="me-2">Menu:</span>
-		<a href="login/register.php" class="btn btn-sm btn-outline-primary">Register</a>
-		<a href="login/login.php" class="btn btn-sm btn-outline-secondary">Login</a>
+		<?php if (isset($_SESSION['user_id'])): ?>
+			<span class="me-2">Welcome, <?php echo htmlspecialchars($_SESSION['user_name']); ?>!</span>
+			<a href="login/logout.php" class="btn btn-sm btn-outline-danger">Logout</a>
+		<?php else: ?>
+			<a href="login/register.php" class="btn btn-sm btn-outline-primary">Register</a>
+			<a href="login/login.php" class="btn btn-sm btn-outline-secondary">Login</a>
+		<?php endif; ?>
 	</div>
 
 	<div class="container" style="padding-top:120px;">
 		<div class="text-center">
-			<h1>Welcome</h1>
-			<p class="text-muted">Use the menu in the top-right to Register or Login.</p>
+			<h1>Welcome to Taste of Africa</h1>
+			<?php if (isset($_SESSION['user_id'])): ?>
+				<div class="welcome-message">
+					<h3>Hello, <?php echo htmlspecialchars($_SESSION['user_name']); ?>!</h3>
+					<p>You are successfully logged in. Welcome to our platform!</p>
+					<small>Email: <?php echo htmlspecialchars($_SESSION['user_email']); ?></small>
+				</div>
+			<?php else: ?>
+				<p class="text-muted">Use the menu in the top-right to Register or Login.</p>
+			<?php endif; ?>
 		</div>
 	</div>
 

@@ -62,7 +62,7 @@
         }
 
         .login-container {
-            margin-top: 100px;
+            margin-top: 50px;
         }
 
         .card {
@@ -95,24 +95,12 @@
             }
         }
 
-        /* Additional Styling for Enhanced Appearance */
-        .form-label i {
-            margin-left: 5px;
-            color: #b77a7a;
+        .loading {
+            display: none;
         }
 
-        .alert-info {
-            animation: fadeIn 1s;
-        }
-
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-            }
-
-            to {
-                opacity: 1;
-            }
+        .loading.show {
+            display: inline-block;
         }
     </style>
 </head>
@@ -126,21 +114,21 @@
                         <h4>Login</h4>
                     </div>
                     <div class="card-body">
-                        <!-- Alert Messages (To be handled by backend) -->
-                        <!-- Example:
-                        <div class="alert alert-info text-center">Login successful!</div>
-                        -->
-
                         <form method="POST" action="" class="mt-4" id="login-form">
                             <div class="mb-3">
                                 <label for="email" class="form-label">Email <i class="fa fa-envelope"></i></label>
                                 <input type="email" class="form-control animate__animated animate__fadeInUp" id="email" name="email" required>
                             </div>
-                            <div class="mb-4">
+                            <div class="mb-3">
                                 <label for="password" class="form-label">Password <i class="fa fa-lock"></i></label>
                                 <input type="password" class="form-control animate__animated animate__fadeInUp" id="password" name="password" required>
                             </div>
-                            <button type="submit" class="btn btn-custom w-100 animate-pulse-custom">Login</button>
+                            <button type="submit" class="btn btn-custom w-100 animate-pulse-custom" id="login-btn">
+                                <span class="loading" id="loading">
+                                    <i class="fa fa-spinner fa-spin"></i> Logging in...
+                                </span>
+                                <span id="login-text">Login</span>
+                            </button>
                         </form>
                     </div>
                     <div class="card-footer text-center">
@@ -155,8 +143,6 @@
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="../js/login.js"></script>
-
-    
 </body>
 
 </html>

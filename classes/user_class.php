@@ -64,4 +64,13 @@ class User extends db_connection
         return $stmt->get_result()->fetch_assoc();
     }
 
+    public function loginCustomer($email, $password)
+    {
+        $user = $this->getUserByEmail($email);
+        if ($user && password_verify($password, $user['customer_pass'])) {
+            return $user;
+        }
+        return false;
+    }
+
 }
