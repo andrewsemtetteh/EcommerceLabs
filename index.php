@@ -36,6 +36,9 @@ session_start();
 		<span class="me-2">Menu:</span>
 		<?php if (isset($_SESSION['user_id'])): ?>
 			<span class="me-2">Welcome, <?php echo htmlspecialchars($_SESSION['user_name']); ?>!</span>
+			<?php if (isset($_SESSION['user_role']) && $_SESSION['user_role'] == 1): ?>
+				<a href="admin/category.php" class="btn btn-sm btn-outline-primary me-2">Category</a>
+			<?php endif; ?>
 			<a href="login/logout.php" class="btn btn-sm btn-outline-danger">Logout</a>
 		<?php else: ?>
 			<a href="login/register.php" class="btn btn-sm btn-outline-primary">Register</a>
