@@ -38,7 +38,10 @@ session_start();
 			<span class="me-2">Welcome, <?php echo htmlspecialchars($_SESSION['user_name']); ?>!</span>
 			<?php if (isset($_SESSION['user_role']) && $_SESSION['user_role'] == 1): ?>
 				<a href="admin/category.php" class="btn btn-sm btn-outline-primary me-2">Category</a>
+				<a href="admin/brand.php" class="btn btn-sm btn-outline-primary me-2">Brand</a>
+				<a href="admin/product.php" class="btn btn-sm btn-outline-primary me-2">Add Product</a>
 			<?php endif; ?>
+			<a href="pages/all_product.php" class="btn btn-sm btn-outline-info me-2">All Products</a>
 			<a href="login/logout.php" class="btn btn-sm btn-outline-danger">Logout</a>
 		<?php else: ?>
 			<a href="login/register.php" class="btn btn-sm btn-outline-primary">Register</a>
@@ -47,7 +50,7 @@ session_start();
 	</div>
 
 	<div class="container" style="padding-top:120px;">
-		<div class="text-center">
+		<div class="text-center mb-5">
 			<h1>Welcome to Taste of Africa</h1>
 			<?php if (isset($_SESSION['user_id'])): ?>
 				<div class="welcome-message">
@@ -59,8 +62,97 @@ session_start();
 				<p class="text-muted">Use the menu in the top-right to Register or Login.</p>
 			<?php endif; ?>
 		</div>
+
+		<!-- Search and Filter Section -->
+		<div class="row justify-content-center mb-4">
+			<div class="col-md-10">
+				<div class="card shadow-sm">
+					<div class="card-body">
+						<h5 class="card-title mb-4"><i class="fas fa-search me-2"></i>Search & Browse Products</h5>
+						
+						<!-- Search Box -->
+						<form id="productSearchForm" class="mb-4">
+							<div class="input-group input-group-lg">
+								<input type="text" class="form-control" id="productSearch" name="query" 
+									   placeholder="Search products by title or keywords..." required>
+								<button class="btn btn-primary" type="submit">
+									<i class="fas fa-search me-1"></i>Search
+								</button>
+							</div>
+						</form>
+
+						<!-- Quick Links -->
+						<div class="mb-4">
+							<a href="pages/all_product.php" class="btn btn-outline-primary me-2">
+								<i class="fas fa-list me-1"></i>All Products
+							</a>
+						</div>
+
+						<!-- Filters -->
+						<div class="row">
+							<div class="col-md-6 mb-3">
+								<label for="filterCategory" class="form-label"><i class="fas fa-tag me-1"></i>Filter by Category</label>
+								<select class="form-select" id="filterCategory" onchange="handleCategoryFilter(this.value)">
+									<option value="0">All Categories</option>
+									<!-- Categories will be loaded via JavaScript -->
+								</select>
+							</div>
+							<div class="col-md-6 mb-3">
+								<label for="filterBrand" class="form-label"><i class="fas fa-certificate me-1"></i>Filter by Brand</label>
+								<select class="form-select" id="filterBrand" onchange="handleBrandFilter(this.value)">
+									<option value="0">All Brands</option>
+									<!-- Brands will be loaded via JavaScript -->
+								</select>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
 	</div>
 
 	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+	<script src="js/product_display.js"></script>
+	<script>
+		// Load categories and brands for filters
+		document.addEventListener('DOMContentLoaded', function() {
+			loadCategories();
+			loadBrands();
+		});
+
+		function loadCategories() {
+			fetch('actions/fetch_category_action.php')
+				.then(response => response.json())
+				.then(data => {
+					if (data.success) {
+						const select = document.getElementById('filterCategory');
+						data.data.forEach(cat => {
+							const option = document.createElement('option');
+							option.value = cat.cat_id;
+							option.textContent = cat.cat_name;
+							select.appendChild(option);
+						});
+					}
+				})
+				.catch(error => console.error('Error loading categories:', error));
+		}
+
+		function loadBrands() {
+			fetch('actions/fetch_brand_action.php')
+				.then(response => response.json())
+				.then(data => {
+					if (data.success) {
+						const select = document.getElementById('filterBrand');
+						data.data.forEach(brand => {
+							const option = document.createElement('option');
+							option.value = brand.brand_id;
+							option.textContent = brand.brand_name;
+							select.appendChild(option);
+						});
+					}
+				})
+				.catch(error => console.error('Error loading brands:', error));
+		}
+	</script>
 </body>
 </html>
