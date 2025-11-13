@@ -1,0 +1,27 @@
+<?php
+session_start();
+header('Content-Type: application/json');
+
+require_once '../controllers/cart_controller.php';
+
+try {
+    // Get customer ID from session (null if not logged in - guest cart)
+    $customer_id = isset($_SESSION['user_id']) ? intval($_SESSION['user_id']) : null;
+
+    // Create controller instance
+    $cartController = new CartController();
+    
+    // Get cart
+    $result = $cartController->get_user_cart_ctr($customer_id);
+    
+    // Return JSON response
+    echo json_encode($result);
+    
+} catch (Exception $e) {
+    echo json_encode(array(
+        'success' => false,
+        'message' => 'An error occurred: ' . $e->getMessage()
+    ));
+}
+?>
+

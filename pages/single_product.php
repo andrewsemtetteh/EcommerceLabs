@@ -14,42 +14,32 @@ $product_id = isset($_GET['id']) ? intval($_GET['id']) : 0;
     <title>Product Details - E-commerce Platform</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="../css/main.css" rel="stylesheet">
     <style>
-        .page-header {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 30px 0;
-            margin-bottom: 30px;
-        }
         .product-image-large {
             width: 100%;
             max-height: 600px;
             object-fit: cover;
-            border-radius: 10px;
+            border-radius: 8px;
         }
         .product-placeholder-large {
             width: 100%;
             height: 600px;
-            background: #f8f9fa;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 10px;
-            color: #6c757d;
+            border-radius: 8px;
         }
         .product-info-card {
-            background: #f8f9fa;
-            border-radius: 10px;
-            padding: 25px;
+            padding: 2rem;
         }
         .price-display {
             font-size: 2.5rem;
             font-weight: bold;
-            color: #28a745;
+            color: var(--success-color);
         }
     </style>
 </head>
 <body>
+<?php include '../includes/header.php'; ?>
+
     <!-- Page Header -->
     <div class="page-header">
         <div class="container">
@@ -61,7 +51,7 @@ $product_id = isset($_GET['id']) ? intval($_GET['id']) : 0;
                     <a href="all_product.php" class="btn btn-light me-2">
                         <i class="fas fa-arrow-left me-1"></i>Back to Products
                     </a>
-                    <a href="../index.php" class="btn btn-outline-light">
+                    <a href="../index.php" class="btn btn-light">
                         <i class="fas fa-home me-1"></i>Home
                     </a>
                 </div>
@@ -78,8 +68,11 @@ $product_id = isset($_GET['id']) ? intval($_GET['id']) : 0;
         </div>
     </div>
 
+<?php include '../includes/footer.php'; ?>
+
     <!-- Scripts -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/cart.js"></script>
     <script>
         // Load product on page load
         document.addEventListener('DOMContentLoaded', function() {
@@ -129,12 +122,12 @@ $product_id = isset($_GET['id']) ? intval($_GET['id']) : 0;
                         <div class="product-info-card">
                             <h2 class="mb-3">${escapeHtml(product.product_title)}</h2>
                             <div class="mb-3">
-                                <span class="badge bg-secondary me-2">
+                                <span class="badge-category me-2">
                                     <i class="fas fa-tag me-1"></i>${escapeHtml(product.cat_name || 'No Category')}
                                 </span>
-                                <span class="badge bg-info">
-                                    <i class="fas fa-certificate me-1"></i>${escapeHtml(product.brand_name || 'No Brand')}
-                                </span>
+                                ${product.brand_name ? `<span class="badge-brand">
+                                    <i class="fas fa-certificate me-1"></i>${escapeHtml(product.brand_name)}
+                                </span>` : ''}
                             </div>
                             <div class="price-display mb-4">
                                 $${parseFloat(product.product_price).toFixed(2)}
@@ -154,10 +147,10 @@ $product_id = isset($_GET['id']) ? intval($_GET['id']) : 0;
                                 <small class="text-muted">Product ID: ${product.product_id}</small>
                             </div>
                             <div class="d-grid gap-2">
-                                <button class="btn btn-primary btn-lg" onclick="addToCart(${product.product_id})">
+                                <button class="btn btn-dark btn-lg" onclick="addToCart(${product.product_id})">
                                     <i class="fas fa-cart-plus me-2"></i>Add to Cart
                                 </button>
-                                <a href="all_product.php" class="btn btn-outline-secondary">
+                                <a href="all_product.php" class="btn btn-outline-dark">
                                     <i class="fas fa-arrow-left me-1"></i>Continue Shopping
                                 </a>
                             </div>
@@ -169,10 +162,7 @@ $product_id = isset($_GET['id']) ? intval($_GET['id']) : 0;
             container.innerHTML = html;
         }
 
-        function addToCart(productId) {
-            // Placeholder for cart functionality
-            alert('Add to cart functionality will be implemented in future labs. Product ID: ' + productId);
-        }
+        // addToCart function is defined in cart.js
 
         function escapeHtml(text) {
             const div = document.createElement('div');

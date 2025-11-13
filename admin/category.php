@@ -22,46 +22,10 @@ if (!is_admin()) {
     <title>Category Management - Admin Panel</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <style>
-        .admin-header {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 20px 0;
-            margin-bottom: 30px;
-        }
-        .category-card {
-            border: none;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-            border-radius: 10px;
-        }
-        .btn-add {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            border: none;
-            border-radius: 25px;
-            padding: 10px 25px;
-            color: white;
-            font-weight: 500;
-        }
-        .btn-add:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-            color: white;
-        }
-        .table th {
-            background-color: #f8f9fa;
-            border-top: none;
-            font-weight: 600;
-        }
-        .modal-header {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-        }
-        .modal-header .btn-close {
-            filter: invert(1);
-        }
-    </style>
+    <link href="../css/main.css" rel="stylesheet">
 </head>
 <body>
+<?php include '../includes/header.php'; ?>
     <!-- Admin Header -->
     <div class="admin-header">
         <div class="container">
@@ -74,7 +38,7 @@ if (!is_admin()) {
                     <a href="../index.php" class="btn btn-light me-2">
                         <i class="fas fa-home me-1"></i>Home
                     </a>
-                    <a href="../login/logout.php" class="btn btn-outline-light">
+                    <a href="../login/logout.php" class="btn btn-outline-dark">
                         <i class="fas fa-sign-out-alt me-1"></i>Logout
                     </a>
                 </div>
@@ -102,7 +66,7 @@ if (!is_admin()) {
                                     </div>
                                 </div>
                                 <div class="col-md-4 d-flex align-items-end">
-                                    <button type="submit" class="btn btn-add w-100">
+                                    <button type="submit" class="btn btn-dark w-100">
                                         <i class="fas fa-plus me-1"></i>Add Category
                                     </button>
                                 </div>
@@ -165,7 +129,7 @@ if (!is_admin()) {
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
                             <i class="fas fa-times me-1"></i>Cancel
                         </button>
-                        <button type="submit" class="btn btn-primary">
+                        <button type="submit" class="btn btn-dark">
                             <i class="fas fa-save me-1"></i>Update Category
                         </button>
                     </div>
@@ -173,6 +137,8 @@ if (!is_admin()) {
             </div>
         </div>
     </div>
+
+<?php include '../includes/footer.php'; ?>
 
     <!-- Scripts -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>

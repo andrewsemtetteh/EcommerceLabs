@@ -22,83 +22,44 @@ if (!is_admin()) {
     <title>Product Management - Admin Panel</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="../css/main.css" rel="stylesheet">
     <style>
-        .admin-header {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 20px 0;
-            margin-bottom: 30px;
-        }
-        .product-card {
-            border: none;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-            border-radius: 10px;
-            margin-bottom: 20px;
-        }
-        .btn-add {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            border: none;
-            border-radius: 25px;
-            padding: 10px 25px;
-            color: white;
-            font-weight: 500;
-        }
-        .btn-add:hover {
-            opacity: 0.9;
-            color: white;
-        }
-        .category-section {
-            margin-bottom: 30px;
-        }
         .category-header {
-            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-            color: white;
-            padding: 15px 20px;
-            border-radius: 10px 10px 0 0;
+            background: var(--bg-gradient);
+            color: #ffffff;
+            padding: 1rem 1.5rem;
             font-weight: 600;
-            font-size: 1.1em;
         }
         .brand-section {
-            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
-            color: white;
-            padding: 10px 20px;
+            background: var(--bg-gradient);
+            color: #ffffff;
+            padding: 0.75rem 1.5rem;
             font-weight: 500;
-            font-size: 0.95em;
-            margin-top: 10px;
-        }
-        .empty-state {
-            text-align: center;
-            padding: 40px 20px;
-            color: #6c757d;
-        }
-        .empty-state i {
-            font-size: 4rem;
-            margin-bottom: 20px;
-            opacity: 0.5;
+            margin-top: 0.5rem;
         }
         .product-image-preview {
             max-width: 150px;
             max-height: 150px;
-            border-radius: 8px;
-            margin-top: 10px;
+            margin-top: 0.5rem;
+            border: 2px solid var(--border-color);
+            border-radius: 4px;
         }
         .image-upload-area {
-            border: 2px dashed #dee2e6;
-            border-radius: 8px;
-            padding: 20px;
+            border: 2px dashed var(--accent-color);
+            padding: 1.5rem;
             text-align: center;
             cursor: pointer;
-            transition: border-color 0.3s;
-        }
-        .image-upload-area:hover {
-            border-color: #667eea;
+            border-radius: 4px;
+            background: var(--bg-light);
         }
         .image-upload-area.has-image {
-            border-color: #28a745;
+            border-color: var(--success-color);
+            background: #d4edda;
         }
     </style>
 </head>
 <body>
+<?php include '../includes/header.php'; ?>
     <!-- Admin Header -->
     <div class="admin-header">
         <div class="container">
@@ -117,7 +78,7 @@ if (!is_admin()) {
                     <a href="brand.php" class="btn btn-light me-2">
                         <i class="fas fa-certificate me-1"></i>Brands
                     </a>
-                    <a href="../login/logout.php" class="btn btn-outline-light">
+                    <a href="../login/logout.php" class="btn btn-outline-dark">
                         <i class="fas fa-sign-out-alt me-1"></i>Logout
                     </a>
                 </div>
@@ -219,7 +180,7 @@ if (!is_admin()) {
                                         <button type="button" class="btn btn-secondary" id="cancelBtn" style="display: none;">
                                             <i class="fas fa-times me-1"></i>Cancel Edit
                                         </button>
-                                        <button type="submit" class="btn btn-add ms-auto">
+                                        <button type="submit" class="btn btn-dark ms-auto">
                                             <i class="fas fa-save me-1"></i>Save Product
                                         </button>
                                     </div>
@@ -243,6 +204,8 @@ if (!is_admin()) {
             </div>
         </div>
     </div>
+
+<?php include '../includes/footer.php'; ?>
 
     <!-- Scripts -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>

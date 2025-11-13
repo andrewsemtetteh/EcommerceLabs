@@ -16,52 +16,19 @@ $brand_id = isset($_GET['brand_id']) ? intval($_GET['brand_id']) : 0;
     <title>All Products - E-commerce Platform</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="../css/main.css" rel="stylesheet">
     <style>
-        .page-header {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 40px 0;
-            margin-bottom: 30px;
-        }
-        .product-card {
-            border: none;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-            border-radius: 10px;
-            transition: transform 0.2s;
-            height: 100%;
-        }
-        .product-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 12px rgba(0, 0, 0, 0.15);
-        }
         .product-image {
-            width: 100%;
             height: 250px;
-            object-fit: cover;
-            border-radius: 10px 10px 0 0;
         }
         .product-placeholder {
-            width: 100%;
             height: 250px;
-            background: #f8f9fa;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 10px 10px 0 0;
-            color: #6c757d;
-        }
-        .filter-card {
-            background: #f8f9fa;
-            border-radius: 10px;
-            padding: 20px;
-            margin-bottom: 20px;
-        }
-        .pagination {
-            margin-top: 30px;
         }
     </style>
 </head>
 <body>
+<?php include '../includes/header.php'; ?>
+
     <!-- Page Header -->
     <div class="page-header">
         <div class="container">
@@ -124,9 +91,12 @@ $brand_id = isset($_GET['brand_id']) ? intval($_GET['brand_id']) : 0;
         <div id="paginationContainer" class="text-center"></div>
     </div>
 
+<?php include '../includes/footer.php'; ?>
+
     <!-- Scripts -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="../js/product_display.js"></script>
+    <script src="../js/cart.js"></script>
     <script>
         // Initialize page
         document.addEventListener('DOMContentLoaded', function() {
@@ -196,19 +166,23 @@ $brand_id = isset($_GET['brand_id']) ? intval($_GET['brand_id']) : 0;
                             }
                             <div class="card-body">
                                 <h5 class="card-title">${escapeHtml(product.product_title)}</h5>
-                                <p class="text-muted mb-2">
-                                    <small><i class="fas fa-tag me-1"></i>${escapeHtml(product.cat_name || 'No Category')}</small><br>
-                                    <small><i class="fas fa-certificate me-1"></i>${escapeHtml(product.brand_name || 'No Brand')}</small>
-                                </p>
+                                <div class="mb-2">
+                                    <span class="badge-category me-1">
+                                        <i class="fas fa-tag me-1"></i>${escapeHtml(product.cat_name || 'No Category')}
+                                    </span>
+                                    ${product.brand_name ? `<span class="badge-brand">
+                                        <i class="fas fa-certificate me-1"></i>${escapeHtml(product.brand_name)}
+                                    </span>` : ''}
+                                </div>
                                 <p class="card-text">${escapeHtml(product.product_desc ? (product.product_desc.length > 80 ? product.product_desc.substring(0, 80) + '...' : product.product_desc) : '')}</p>
                                 <div class="d-flex justify-content-between align-items-center mb-3">
-                                    <span class="h5 text-primary mb-0">$${parseFloat(product.product_price).toFixed(2)}</span>
+                                    <span class="h5 mb-0 price-display">$${parseFloat(product.product_price).toFixed(2)}</span>
                                 </div>
                                 <div class="d-grid gap-2">
-                                    <a href="single_product.php?id=${product.product_id}" class="btn btn-outline-primary btn-sm">
+                                    <a href="single_product.php?id=${product.product_id}" class="btn btn-outline-dark btn-sm">
                                         <i class="fas fa-eye me-1"></i>View Details
                                     </a>
-                                    <button class="btn btn-primary btn-sm" onclick="addToCart(${product.product_id})">
+                                    <button class="btn btn-dark btn-sm" onclick="addToCart(${product.product_id})">
                                         <i class="fas fa-cart-plus me-1"></i>Add to Cart
                                     </button>
                                 </div>
@@ -294,10 +268,7 @@ $brand_id = isset($_GET['brand_id']) ? intval($_GET['brand_id']) : 0;
                 });
         }
 
-        function addToCart(productId) {
-            // Placeholder for cart functionality
-            alert('Add to cart functionality will be implemented in future labs. Product ID: ' + productId);
-        }
+        // addToCart function is defined in cart.js
 
         function escapeHtml(text) {
             const div = document.createElement('div');
